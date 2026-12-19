@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Banks, ARCs &amp; Financial Institutions — SARFAESI ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#062B59',
+        'accent-orange': '#FF9700',
+        'on-accent-orange': '#062B59',
+        'surface-tint': '#F4F7FB',
+        'verified': '#15803D',
+        'on-verified': '#FFFFFF',
+        'verified-container': '#C5FFCA',
+        'on-verified-container': '#003916',
+        'under-verification': '#B45309',
+        'on-under-verification': '#FFFFFF',
+        'under-verification-container': '#FFEDE5',
+        'on-under-verification-container': '#532200',
+        'unverified': '#4B5563',
+        'on-unverified': '#FFFFFF',
+        'unverified-container': '#EEF1F5',
+        'on-unverified-container': '#27313E',
+        'disputed': '#B91C1C',
+        'on-disputed': '#FFFFFF',
+        'disputed-container': '#FFEDEA',
+        'on-disputed-container': '#690005',
+        'light-primary': '#062B59',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#001B3E',
+        'light-secondary': '#294776',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7FB',
+        'light-surface-container': '#EEF1F5',
+        'light-surface-container-high': '#E0E3E7',
+        'light-on-surface': '#062B59',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#5B5E67',
+        'light-outline-variant': '#C4C6D0',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Top Navigation (Shell Parity) -->
+  <!-- COMPONENT: navigation-topbar -->
+  <header data-component-id="navigation-topbar" data-component-type="navigation" data-component-variant="topbar" class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-[0_8px_24px_rgba(6,43,89,0.08)]">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="index.html" class="inline-flex items-center min-h-touch-target focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy rounded-sm">
+        <img src="assets/logo.png" alt="SARFAESI ONE — India&#39;s Distressed Asset Intelligence Network" class="h-12 w-auto object-contain">
+      </a>
+<nav aria-label="Main" class="flex flex-wrap items-center gap-gutter-xs"><a href="auctions.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Auctions</a><a href="borrowers.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Borrowers</a><a href="professionals.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Professionals</a><a href="learn.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Learn</a><a href="institutions.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container underline underline-offset-8 decoration-accent-orange decoration-2" aria-current="page">Institutions</a><a href="pricing.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Pricing</a><a href="contact.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Contact</a></nav>
+
+
+      <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+        <nav aria-label="Language switcher" class="inline-flex items-center rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs" data-lang-switcher>
+          <button type="button" data-lang="en" aria-pressed="true" class="min-h-touch-target px-gutter-sm md:px-gutter-md rounded-xs bg-light-surface-container-lowest text-light-on-surface shadow-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">English</span>
+          </button>
+          <button type="button" data-lang="hi" aria-pressed="false" class="min-h-touch-target px-gutter-sm md:px-gutter-md rounded-xs text-light-on-surface-variant hover:text-light-on-surface cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">हिन्दी</span>
+          </button>
+          <button type="button" data-lang="mr" aria-pressed="false" class="min-h-touch-target px-gutter-sm md:px-gutter-md rounded-xs text-light-on-surface-variant hover:text-light-on-surface cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">मराठी</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md md:px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-colors duration-state-change ease-state-change cursor-pointer" href="sign-in.html">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md md:px-gutter-lg py-gutter-sm rounded-sm bg-accent-orange text-on-accent-orange hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy active:opacity-80 transition-opacity duration-state-change ease-state-change cursor-pointer" href="sign-up.html">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get started</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-section-lg">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary">
+            For Banks, ARCs &amp; Financial Institutions
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Publish auctions with transparency and reach
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+            Present your SARFAESI notices, valuation summaries, and asset records in a structured format that helps qualified buyers conduct due diligence before bidding on your official auction portal.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#demo-request" class="inline-flex items-center justify-center min-h-touch-target px-gutter-lg py-gutter-sm rounded-sm bg-accent-orange text-on-accent-orange hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request a demo</span>
+          </a>
+          <a href="#onboarding" class="inline-flex items-center justify-center min-h-touch-target px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Register your institution</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-light-surface-container-low rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Discovery, not bidding</h2>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          SARFAESI ONE standardises asset discovery and routes prospective bidders directly to your bank&#39;s authorised e-auction portal.
+        </p>
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-verified text-body-md" aria-hidden="true">check_circle</span>
+            Source-linked notice records
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-verified text-body-md" aria-hidden="true">check_circle</span>
+            No interference with bid execution
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 py-section">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-section-lg">
+
+      <!-- Benefits Section -->
+      <section aria-labelledby="benefits-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 id="benefits-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Built for recovery teams and asset reconstruction companies
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Reduce repetitive buyer queries and present complete, verifiable asset information alongside every public notice.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Wider buyer reach</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Connect residential, commercial, and industrial auctions with active regional and institutional buyers searching by city, asset class, and reserve price.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Consistent listings</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Structured templates capture reserve price, EMD, inspection windows, possession type, and encumbrance notes uniformly across every branch.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">link</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Source-linked records</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Every listing links directly to your official bank notice, portal URL, and last-updated timestamp so buyers see verified provenance.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Analytics</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Track listing views, document downloads, inspection requests, and outbound portal clicks across zonal offices and asset categories.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How Onboarding Works in 4 Steps -->
+      <section id="onboarding" aria-labelledby="onboarding-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 id="onboarding-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            How onboarding works
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            A structured four-step workflow designed for bank compliance and recovery teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Step 1</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Register organisation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Submit your bank, ARC, or NBFC registration details, nodal office address, and official domain.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Step 2</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Verify authorised users</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Confirm authorised officers and zonal administrators with institutional email verification and role permissions.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Step 3</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Submit asset information</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Upload auction notices, valuation summaries, and official portal links via the web console or structured feed.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Step 4</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Review and publish</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Completeness checks confirm source links and dates before the listing goes live with its verification badge.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Preview Mockup -->
+      <section aria-labelledby="dashboard-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 id="dashboard-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Institution dashboard preview
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Monitor listing verification status, document completeness, and buyer engagement reports from a single workspace.
+          </p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-[0_2px_8px_rgba(6,43,89,0.06)] overflow-hidden">
+          <!-- Mockup Top Bar -->
+          <div class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Recovery &amp; Asset Publishing Console — Sample Preview</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-on-primary/15 text-light-on-primary">
+              Sample data
+            </span>
+          </div>
+
+          <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- Summary Metrics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="bg-light-surface-container-low rounded-sm border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active auction notices</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">24</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-sm border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Verified listings</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-verified tabular-nums">18</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-sm border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Portal click-throughs (30d)</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,420</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-sm border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Avg. review turnaround</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">14 hrs</span>
+              </div>
+            </div>
+
+            <!-- Listing Status Table + Reports Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-sm overflow-x-auto">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Listing status</h3>
+                <table class="w-full text-left border-collapse border border-light-outline-variant rounded-sm">
+                  <thead>
+                    <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface-variant">Asset ID</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface-variant">Asset &amp; City</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface-variant">Reserve Price</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface-variant">Status</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface-variant">Last updated</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="p-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">S1-MUM-841</td>
+                      <td class="p-gutter-sm font-body text-body-sm text-light-on-surface">Commercial Office, Andheri East</td>
+                      <td class="p-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">₹2.45 Cr</td>
+                      <td class="p-gutter-sm">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-verified-container text-on-verified-container font-label text-label-sm">
+                          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                          Verified
+                        </span>
+                      </td>
+                      <td class="p-gutter-sm font-body text-body-sm text-light-on-surface-variant tabular-nums">18 Dec 2026</td>
+                    </tr>
+                    <tr>
+                      <td class="p-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">S1-PUN-319</td>
+                      <td class="p-gutter-sm font-body text-body-sm text-light-on-surface">Industrial Gala, Chakan MIDC</td>
+                      <td class="p-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">₹1.80 Cr</td>
+                      <td class="p-gutter-sm">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-under-verification-container text-on-under-verification-container font-label text-label-sm">
+                          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">pending</span>
+                          Under verification
+                        </span>
+                      </td>
+                      <td class="p-gutter-sm font-body text-body-sm text-light-on-surface-variant tabular-nums">19 Dec 2026</td>
+                    </tr>
+                    <tr>
+                      <td class="p-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">S1-BLR-502</td>
+                      <td class="p-gutter-sm font-body text-body-sm text-light-on-surface">Residential Flat, Whitefield</td>
+                      <td class="p-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">₹92.00 L</td>
+                      <td class="p-gutter-sm">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-verified-container text-on-verified-container font-label text-label-sm">
+                          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                          Verified
+                        </span>
+                      </td>
+                      <td class="p-gutter-sm font-body text-body-sm text-light-on-surface-variant tabular-nums">16 Dec 2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="lg:col-span-4 bg-light-surface-container-low rounded-sm border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Available reports</h3>
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Monthly Auction Reach</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Views, saves &amp; portal clicks</span>
+                    </div>
+                    <span class="material-symbols-outlined text-light-primary" aria-hidden="true">assessment</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Notice Completeness Audit</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Source links &amp; document checks</span>
+                    </div>
+                    <span class="material-symbols-outlined text-light-primary" aria-hidden="true">description</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Zonal Activity Log</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Authorised officer submissions</span>
+                    </div>
+                    <span class="material-symbols-outlined text-light-primary" aria-hidden="true">history</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security and Compliance -->
+      <section aria-labelledby="security-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 id="security-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Security and compliance
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Designed to align with institutional governance and record-keeping standards.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">admin_panel_settings</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Role-based access</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Separate permissions for branch uploaders, zonal reviewers, and compliance officers so no unapproved notice is published.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">receipt_long</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Audit trail</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Every notice submission, price revision, document upload, and status update is logged with user ID and timestamp.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">shield_lock</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Data isolation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Draft listings, internal remarks, and unpublished valuation files remain isolated to your organisation&#39;s tenant workspace.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ & Demo Request Form -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- FAQ -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Frequently asked questions
+          </h2>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <details class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md" open>
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer min-h-touch-target flex items-center justify-between gap-gutter-sm">
+                <span>Does SARFAESI ONE conduct the e-auction or accept EMD?</span>
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm text-pretty">
+                No. SARFAESI ONE is strictly an asset discovery and due diligence platform. Prospective bidders are routed to your bank&#39;s or ARC&#39;s authorised e-auction portal to submit EMD and place bids.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md">
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer min-h-touch-target flex items-center justify-between gap-gutter-sm">
+                <span>How are authorised officers verified during onboarding?</span>
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm text-pretty">
+                We verify official institutional email domains, nodal authorisation letters, and designated officer credentials before activating publishing rights.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md">
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer min-h-touch-target flex items-center justify-between gap-gutter-sm">
+                <span>Can we link existing e-auction notices in bulk?</span>
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Yes. Institutions can publish single assets via the web console or submit structured CSV/JSON feeds with PDF notice attachments.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md">
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer min-h-touch-target flex items-center justify-between gap-gutter-sm">
+                <span>What does the verification badge indicate to buyers?</span>
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm text-pretty">
+                It confirms that the listing&#39;s key fields match the uploaded bank notice and official portal URL as of the &#34;Last updated&#34; date. It is not a title guarantee.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Demo Request Form -->
+        <div id="demo-request" class="lg:col-span-6 bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-[0_2px_8px_rgba(6,43,89,0.06)] p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Request a demo</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Schedule a walkthrough with our institutional onboarding team.
+            </p>
+          </div>
+
+          <form id="demo-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="inst-name" class="font-label text-label-md text-light-on-surface">Institution name</label>
+              <input id="inst-name" type="text" required placeholder="e.g. National Asset Reconstruction Co. / State Bank Zone" class="w-full min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="inst-designation" class="font-label text-label-md text-light-on-surface">Designation</label>
+                <input id="inst-designation" type="text" required placeholder="e.g. Chief Manager, Recovery" class="w-full min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="inst-phone" class="font-label text-label-md text-light-on-surface">Phone</label>
+                <input id="inst-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="inst-email" class="font-label text-label-md text-light-on-surface">Work email</label>
+              <input id="inst-email" type="email" required placeholder="officer@institution.co.in" class="w-full min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="inst-message" class="font-label text-label-md text-light-on-surface">Message</label>
+              <textarea id="inst-message" rows="3" placeholder="Approximate monthly auction volume or specific zones you manage..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </div>
+
+            <button type="submit" class="inline-flex items-center justify-center min-h-touch-target px-gutter-lg py-gutter-sm rounded-sm bg-accent-orange text-on-accent-orange hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit demo request</span>
+            </button>
+
+            <p id="demo-status" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-verified"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Independence Note -->
+      <section aria-label="Platform independence notice">
+        <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            SARFAESI ONE is an independent platform and is not affiliated with any bank unless stated.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <!-- COMPONENT: navigation-footer -->
+  <footer data-component-id="navigation-footer" data-component-type="navigation" data-component-variant="footer" class="bg-light-primary text-light-on-primary py-section">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-gutter-xl pb-gutter-lg border-b border-light-on-primary/20">
+        <div class="max-w-sm flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">SARFAESI ONE</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">
+            Transparency Before Transaction. India&#39;s Distressed Asset Intelligence Network.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="index.html" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">About</span>
+          </a>
+          <a href="contact.html" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+          </a>
+          <a href="legal.html#privacy" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Privacy</span>
+          </a>
+          <a href="legal.html#terms" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Terms</span>
+          </a>
+          <a href="legal.html#disclaimers" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Disclaimers</span>
+          </a><a href="auctions-mobile.html" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Mobile preview</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" aria-label="Footer language selection">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/80">Languages:</span>
+          <a href="#lang-en" class="inline-flex items-center min-h-touch-target px-gutter-sm text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">English</span>
+          </a>
+          <a href="#lang-hi" class="inline-flex items-center min-h-touch-target px-gutter-sm text-light-on-primary/80 hover:text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">हिन्दी</span>
+          </a>
+          <a href="#lang-mr" class="inline-flex items-center min-h-touch-target px-gutter-sm text-light-on-primary/80 hover:text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">मराठी</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">
+          © 2026 SARFAESI ONE. Independent distressed-asset intelligence platform. Not affiliated with any bank, DRT, or government authority.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('demo-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inst = document.getElementById('inst-name').value.trim();
+        var status = document.getElementById('demo-status');
+        status.textContent = 'Demo request received for ' + (inst || 'your institution') + '. Our institutional onboarding team will respond within one business day.';
+        status.hidden = false;
+        this.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>

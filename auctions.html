@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Search Results — SARFAESI ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#062B59',
+        'accent-orange': '#FF9700',
+        'on-accent-orange': '#062B59',
+        'surface-tint': '#F4F7FB',
+        'verified': '#15803D',
+        'on-verified': '#FFFFFF',
+        'verified-container': '#C5FFCA',
+        'on-verified-container': '#003916',
+        'under-verification': '#B45309',
+        'on-under-verification': '#FFFFFF',
+        'under-verification-container': '#FFEDE5',
+        'on-under-verification-container': '#532200',
+        'unverified': '#4B5563',
+        'on-unverified': '#FFFFFF',
+        'unverified-container': '#EEF1F5',
+        'on-unverified-container': '#27313E',
+        'disputed': '#B91C1C',
+        'on-disputed': '#FFFFFF',
+        'disputed-container': '#FFEDEA',
+        'on-disputed-container': '#690005',
+        'light-primary': '#062B59',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#001B3E',
+        'light-secondary': '#294776',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7FB',
+        'light-surface-container': '#EEF1F5',
+        'light-surface-container-high': '#E0E3E7',
+        'light-on-surface': '#062B59',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#5B5E67',
+        'light-outline-variant': '#C4C6D0',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Top Navigation (Shell Parity) -->
+  <!-- COMPONENT: navigation-topbar -->
+  <header data-component-id="navigation-topbar" data-component-type="navigation" data-component-variant="topbar" class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-[0_8px_24px_rgba(6,43,89,0.08)]">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="index.html" class="inline-flex items-center min-h-touch-target focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy rounded-sm">
+        <img src="assets/logo.png" alt="SARFAESI ONE — India&#39;s Distressed Asset Intelligence Network" class="h-12 w-auto object-contain">
+      </a>
+<nav aria-label="Main" class="flex flex-wrap items-center gap-gutter-xs"><a href="auctions.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container underline underline-offset-8 decoration-accent-orange decoration-2" aria-current="page">Auctions</a><a href="borrowers.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Borrowers</a><a href="professionals.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Professionals</a><a href="learn.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Learn</a><a href="institutions.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Institutions</a><a href="pricing.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Pricing</a><a href="contact.html" class="font-label text-label-lg text-light-on-surface px-gutter-sm py-gutter-xs rounded-sm hover:bg-light-primary-container">Contact</a></nav>
+
+
+      <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+        <nav aria-label="Language switcher" class="inline-flex items-center rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs" data-lang-switcher>
+          <button type="button" data-lang="en" aria-pressed="true" class="min-h-touch-target px-gutter-sm md:px-gutter-md rounded-xs bg-light-surface-container-lowest text-light-on-surface shadow-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">English</span>
+          </button>
+          <button type="button" data-lang="hi" aria-pressed="false" class="min-h-touch-target px-gutter-sm md:px-gutter-md rounded-xs text-light-on-surface-variant hover:text-light-on-surface cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">हिन्दी</span>
+          </button>
+          <button type="button" data-lang="mr" aria-pressed="false" class="min-h-touch-target px-gutter-sm md:px-gutter-md rounded-xs text-light-on-surface-variant hover:text-light-on-surface cursor-pointer transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">मराठी</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md md:px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-colors duration-state-change ease-state-change cursor-pointer" href="sign-in.html">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md md:px-gutter-lg py-gutter-sm rounded-sm bg-accent-orange text-on-accent-orange hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy active:opacity-80 transition-opacity duration-state-change ease-state-change cursor-pointer" href="sign-up.html">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get started</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top Search Bar -->
+  <section aria-label="Auction search" class="bg-light-surface-container-lowest border-b border-light-outline-variant py-gutter-lg">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+      <form id="top-search-form" class="bg-light-surface-container-low rounded-md border border-light-outline-variant p-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <label for="top-location" class="font-label text-label-md text-light-on-surface">Location</label>
+            <input id="top-location" type="text" placeholder="City, state, or micro-market" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="top-asset-type" class="font-label text-label-md text-light-on-surface">Asset type</label>
+            <select id="top-asset-type" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value>All asset types</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="industrial">Industrial</option>
+              <option value="land">Land</option>
+              <option value="agricultural">Agricultural</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="top-price-range" class="font-label text-label-md text-light-on-surface">Price range</label>
+            <select id="top-price-range" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value>Any reserve price</option>
+              <option value="0-5000000">Up to INR 50 Lakh</option>
+              <option value="5000000-20000000">INR 50 Lakh – 2 Cr</option>
+              <option value="20000000-100000000">INR 2 Cr – 10 Cr</option>
+              <option value="100000000-9999999999">Above INR 10 Cr</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs min-h-touch-target w-full px-gutter-md py-gutter-sm rounded-sm bg-accent-orange text-on-accent-orange hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Search</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Workspace: 12-column grid -->
+  <main class="flex-1 py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Sidebar Filters -->
+        <aside aria-label="Filter auction listings" class="lg:col-span-3 bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-[0_2px_8px_rgba(6,43,89,0.06)] p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <h1 class="font-title text-title-lg text-light-on-surface">Filters</h1>
+            <button type="button" id="sidebar-clear-btn" class="min-h-touch-target px-gutter-sm font-label text-label-md text-light-primary hover:underline cursor-pointer">
+              Clear all
+            </button>
+          </div>
+
+          <!-- State & City -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="filter-state" class="font-label text-label-md text-light-on-surface">State and city</label>
+            <select id="filter-state" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value>All states &amp; cities</option>
+              <option value="Maharashtra">Maharashtra (Mumbai, Pune, Thane)</option>
+              <option value="Karnataka">Karnataka (Bengaluru)</option>
+              <option value="Gujarat">Gujarat (Ahmedabad, Surat)</option>
+              <option value="Telangana">Telangana (Hyderabad)</option>
+              <option value="Delhi NCR">Delhi NCR (Gurugram, Noida)</option>
+              <option value="Tamil Nadu">Tamil Nadu (Chennai)</option>
+            </select>
+          </div>
+
+          <!-- Asset Type -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Asset type</legend>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="asset-type" value="residential" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Residential</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="asset-type" value="commercial" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Commercial</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="asset-type" value="industrial" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Industrial</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="asset-type" value="land" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Land</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="asset-type" value="agricultural" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Agricultural</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="asset-type" value="other" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Other</span>
+            </label>
+          </fieldset>
+
+          <!-- Reserve Price Range Slider -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <label for="filter-max-price" class="font-label text-label-md text-light-on-surface">Max reserve price</label>
+              <span id="filter-max-price-label" class="font-mono text-mono-md text-light-primary tabular-nums">INR 10 Cr</span>
+            </div>
+            <input id="filter-max-price" type="range" min="2500000" max="100000000" step="2500000" value="100000000" class="w-full accent-primary-navy cursor-pointer">
+            <div class="flex justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
+              <span>INR 25L</span>
+              <span>INR 10 Cr+</span>
+            </div>
+          </div>
+
+          <!-- EMD Range -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-emd" class="font-label text-label-md text-light-on-surface">EMD range</label>
+            <select id="filter-emd" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value>Any EMD amount</option>
+              <option value="0-500000">Up to INR 5 Lakh</option>
+              <option value="500000-2500000">INR 5 Lakh – 25 Lakh</option>
+              <option value="2500000-999999999">Above INR 25 Lakh</option>
+            </select>
+          </div>
+
+          <!-- Auction Date Range -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-date" class="font-label text-label-md text-light-on-surface">Auction date range</label>
+            <select id="filter-date" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value>All upcoming dates</option>
+              <option value="14">Next 14 days</option>
+              <option value="30">Next 30 days</option>
+              <option value="60">Next 60 days</option>
+            </select>
+          </div>
+
+          <!-- Bank / Secured Creditor -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-bank" class="font-label text-label-md text-light-on-surface">Bank / secured creditor</label>
+            <select id="filter-bank" class="min-h-touch-target w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value>All creditors</option>
+              <option value="Sample Bank B">Sample Bank B</option>
+              <option value="Sample Bank A">Sample Bank A</option>
+              <option value="Sample Bank C">Sample Bank C</option>
+              <option value="Sample Bank D">Sample Bank D</option>
+              <option value="Sample Bank E">Sample Bank E</option>
+              <option value="Sample Bank F">Sample Bank F</option>
+            </select>
+          </div>
+
+          <!-- Verification Status -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Verification status</legend>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="verification-status" value="verified" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Verified</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="verification-status" value="under-verification" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Under verification</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="verification-status" value="source-identified" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Source identified</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm min-h-touch-target cursor-pointer">
+              <input type="checkbox" name="verification-status" value="unverified" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Unverified</span>
+            </label>
+          </fieldset>
+
+          <!-- Auction Ending Soon Toggle -->
+          <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <label class="flex items-center justify-between gap-gutter-sm min-h-touch-target cursor-pointer">
+              <span class="font-label text-label-md text-light-on-surface">Auction ending soon (≤ 14 days)</span>
+              <input id="filter-ending-soon" type="checkbox" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary w-5 h-5">
+            </label>
+          </div>
+        </aside>
+
+        <!-- Main Results Area -->
+        <section class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+          <!-- Toolbar: Results Count, Sort, List / Map Toggle -->
+          <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <p id="results-count" class="font-title text-title-md text-light-on-surface tabular-nums">Showing 8 auctions</p>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Sample data</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <label for="sort-select" class="font-label text-label-md text-light-on-surface-variant">Sort by</label>
+                <select id="sort-select" class="min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="date-asc">Auction date (soonest)</option>
+                  <option value="price-asc">Reserve price (low to high)</option>
+                  <option value="verified-desc">Recently verified</option>
+                </select>
+              </div>
+
+              <div role="group" aria-label="View mode" class="inline-flex items-center rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs">
+                <button type="button" id="view-list-btn" aria-pressed="true" class="inline-flex items-center gap-gutter-xs min-h-touch-target px-gutter-md rounded-xs bg-light-surface-container-lowest text-light-on-surface shadow-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+                  <span class="font-label text-label-md">List</span>
+                </button>
+                <button type="button" id="view-map-btn" aria-pressed="false" class="inline-flex items-center gap-gutter-xs min-h-touch-target px-gutter-md rounded-xs text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+                  <span class="font-label text-label-md">Map</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- List View (8 Sample Cards) -->
+          <div id="list-view" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Cards rendered by inline script from static dataset -->
+          </div>
+
+          <!-- Map View (Hidden by default) -->
+          <div id="map-view" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md min-h-96">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface">India Auction Map (Sample Locations)</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Click a pin to highlight</span>
+              </div>
+              <div class="relative flex-1 bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden min-h-80 p-gutter-md" id="map-canvas">
+                <!-- Subtle coordinate grid lines -->
+                <div class="grid grid-cols-4 grid-rows-4 w-full h-full opacity-40 pointer-events-none" aria-hidden="true">
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-r border-b border-light-outline-variant"></div>
+                  <div class="border-b border-light-outline-variant"></div>
+                  <div class="border-r border-light-outline-variant"></div>
+                  <div class="border-r border-light-outline-variant"></div>
+                  <div class="border-r border-light-outline-variant"></div>
+                  <div></div>
+                </div>
+                <div id="map-pins" class="absolute inset-0 p-gutter-lg flex flex-wrap items-center justify-around gap-gutter-md">
+                  <!-- Pins populated dynamically -->
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md max-h-96 overflow-y-auto" id="map-side-list">
+              <!-- Side list populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Empty State (Hidden when results > 0) -->
+          <div id="empty-state" hidden class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+            </span>
+            <div class="max-w-md flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface">No matching auctions found</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Try widening your reserve price range, clearing one or more filters, or checking another city.</p>
+            </div>
+            <button type="button" id="empty-clear-btn" class="inline-flex items-center justify-center min-h-touch-target px-gutter-lg py-gutter-sm rounded-sm bg-accent-orange text-on-accent-orange hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-navy transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear filters</span>
+            </button>
+          </div>
+
+          <!-- Pagination -->
+          <nav id="pagination-bar" aria-label="Pagination" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Page 1 of 1 (Sample dataset)</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="inline-flex items-center justify-center min-h-touch-target px-gutter-md rounded-sm border border-light-outline-variant text-light-outline cursor-not-allowed opacity-60">
+                <span class="font-label text-label-md">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="inline-flex items-center justify-center w-touch-target h-touch-target rounded-sm bg-light-primary text-light-on-primary">
+                <span class="font-label text-label-md">1</span>
+              </button>
+              <button type="button" disabled class="inline-flex items-center justify-center min-h-touch-target px-gutter-md rounded-sm border border-light-outline-variant text-light-outline cursor-not-allowed opacity-60">
+                <span class="font-label text-label-md">Next</span>
+              </button>
+            </div>
+          </nav>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Discovery Footer Note -->
+  <section aria-label="Auction portal disclosure" class="bg-light-surface-container border-t border-light-outline-variant py-gutter-md">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">info</span>
+      <p class="font-body text-body-md text-light-on-surface">
+        Auction discovery only. Bids are placed on the bank&#39;s or authorised auction portal.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer (Shell Parity) -->
+  <!-- COMPONENT: navigation-footer -->
+  <footer data-component-id="navigation-footer" data-component-type="navigation" data-component-variant="footer" class="bg-light-primary text-light-on-primary py-section">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-gutter-xl pb-gutter-lg border-b border-light-on-primary/20">
+        <div class="max-w-sm flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">SARFAESI ONE</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">
+            Transparency Before Transaction. India&#39;s Distressed Asset Intelligence Network.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="index.html" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">About</span>
+          </a>
+          <a href="contact.html" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+          </a>
+          <a href="legal.html#privacy" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Privacy</span>
+          </a>
+          <a href="legal.html#terms" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Terms</span>
+          </a>
+          <a href="legal.html#disclaimers" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Disclaimers</span>
+          </a><a href="auctions-mobile.html" class="inline-flex items-center min-h-touch-target text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Mobile preview</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" aria-label="Footer language selection">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/80">Languages:</span>
+          <a href="#lang-en" class="inline-flex items-center min-h-touch-target px-gutter-sm text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">English</span>
+          </a>
+          <a href="#lang-hi" class="inline-flex items-center min-h-touch-target px-gutter-sm text-light-on-primary/80 hover:text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">हिन्दी</span>
+          </a>
+          <a href="#lang-mr" class="inline-flex items-center min-h-touch-target px-gutter-sm text-light-on-primary/80 hover:text-light-on-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">मराठी</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">
+          © 2026 SARFAESI ONE. Independent distressed-asset intelligence platform. Not affiliated with any bank, DRT, or government authority.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var AUCTIONS = [
+        {
+          id: 'MH-MUM-084',
+          title: 'Commercial Office Unit, Andheri East',
+          city: 'Mumbai',
+          state: 'Maharashtra',
+          assetType: 'commercial',
+          icon: 'business',
+          reservePrice: 48500000,
+          reserveLabel: 'INR 4,85,00,000',
+          shortPrice: '₹4.85 Cr',
+          emd: 4850000,
+          emdLabel: 'INR 48,50,000',
+          auctionDate: '2026-12-29',
+          auctionDateLabel: '29 Dec 2026',
+          daysLeft: 10,
+          bank: 'Sample Bank A',
+          status: 'verified',
+          statusLabel: 'Verified',
+          lastUpdated: '18 Dec 2026',
+          verifiedRank: 4
+        },
+        {
+          id: 'MH-PUN-041',
+          title: '3 BHK Residential Flat, Baner',
+          city: 'Pune',
+          state: 'Maharashtra',
+          assetType: 'residential',
+          icon: 'home',
+          reservePrice: 13200000,
+          reserveLabel: 'INR 1,32,00,000',
+          shortPrice: '₹1.32 Cr',
+          emd: 1320000,
+          emdLabel: 'INR 13,20,000',
+          auctionDate: '2027-01-08',
+          auctionDateLabel: '08 Jan 2027',
+          daysLeft: 20,
+          bank: 'Sample Bank B',
+          status: 'under-verification',
+          statusLabel: 'Under verification',
+          lastUpdated: '17 Dec 2026',
+          verifiedRank: 2
+        },
+        {
+          id: 'KA-BLR-112',
+          title: 'Industrial Plot & Shed, Peenya II',
+          city: 'Bengaluru',
+          state: 'Karnataka',
+          assetType: 'industrial',
+          icon: 'factory',
+          reservePrice: 34000000,
+          reserveLabel: 'INR 3,40,00,000',
+          shortPrice: '₹3.40 Cr',
+          emd: 3400000,
+          emdLabel: 'INR 34,00,000',
+          auctionDate: '2026-12-30',
+          auctionDateLabel: '30 Dec 2026',
+          daysLeft: 11,
+          bank: 'Sample Bank C',
+          status: 'verified',
+          statusLabel: 'Verified',
+          lastUpdated: '18 Dec 2026',
+          verifiedRank: 4
+        },
+        {
+          id: 'GJ-AMD-077',
+          title: 'Freehold Non-Agricultural Land, Sanand',
+          city: 'Ahmedabad',
+          state: 'Gujarat',
+          assetType: 'land',
+          icon: 'landscape',
+          reservePrice: 21000000,
+          reserveLabel: 'INR 2,10,00,000',
+          shortPrice: '₹2.10 Cr',
+          emd: 2100000,
+          emdLabel: 'INR 21,00,000',
+          auctionDate: '2027-01-14',
+          auctionDateLabel: '14 Jan 2027',
+          daysLeft: 26,
+          bank: 'Sample Bank E',
+          status: 'source-identified',
+          statusLabel: 'Source identified',
+          lastUpdated: '16 Dec 2026',
+          verifiedRank: 3
+        },
+        {
+          id: 'TS-HYD-019',
+          title: 'Retail Showroom Space, Madhapur',
+          city: 'Hyderabad',
+          state: 'Telangana',
+          assetType: 'commercial',
+          icon: 'storefront',
+          reservePrice: 67500000,
+          reserveLabel: 'INR 6,75,00,000',
+          shortPrice: '₹6.75 Cr',
+          emd: 6750000,
+          emdLabel: 'INR 67,50,000',
+          auctionDate: '2027-01-22',
+          auctionDateLabel: '22 Jan 2027',
+          daysLeft: 34,
+          bank: 'Sample Bank D',
+          status: 'verified',
+          statusLabel: 'Verified',
+          lastUpdated: '19 Dec 2026',
+          verifiedRank: 4
+        },
+        {
+          id: 'DL-GGN-053',
+          title: 'Independent Builder Floor, Sushant Lok',
+          city: 'Gurugram',
+          state: 'Delhi NCR',
+          assetType: 'residential',
+          icon: 'home',
+          reservePrice: 18500000,
+          reserveLabel: 'INR 1,85,00,000',
+          shortPrice: '₹1.85 Cr',
+          emd: 1850000,
+          emdLabel: 'INR 18,50,000',
+          auctionDate: '2026-12-28',
+          auctionDateLabel: '28 Dec 2026',
+          daysLeft: 9,
+          bank: 'Sample Bank F',
+          status: 'under-verification',
+          statusLabel: 'Under verification',
+          lastUpdated: '15 Dec 2026',
+          verifiedRank: 2
+        },
+        {
+          id: 'TN-CHE-091',
+          title: 'Agricultural Parcel, Sriperumbudur Belt',
+          city: 'Chennai',
+          state: 'Tamil Nadu',
+          assetType: 'agricultural',
+          icon: 'agriculture',
+          reservePrice: 4800000,
+          reserveLabel: 'INR 48,00,000',
+          shortPrice: '₹48 L',
+          emd: 480000,
+          emdLabel: 'INR 4,80,000',
+          auctionDate: '2027-01-29',
+          auctionDateLabel: '29 Jan 2027',
+          daysLeft: 41,
+          bank: 'Sample Bank B',
+          status: 'unverified',
+          statusLabel: 'Unverified',
+          lastUpdated: '12 Dec 2026',
+          verifiedRank: 1
+        },
+        {
+          id: 'MH-THN-105',
+          title: 'Cold Storage & Plant Machinery, Bhiwandi',
+          city: 'Thane',
+          state: 'Maharashtra',
+          assetType: 'other',
+          icon: 'warehouse',
+          reservePrice: 29500000,
+          reserveLabel: 'INR 2,95,00,000',
+          shortPrice: '₹2.95 Cr',
+          emd: 2950000,
+          emdLabel: 'INR 29,50,000',
+          auctionDate: '2027-01-05',
+          auctionDateLabel: '05 Jan 2027',
+          daysLeft: 17,
+          bank: 'Sample Bank A',
+          status: 'source-identified',
+          statusLabel: 'Source identified',
+          lastUpdated: '16 Dec 2026',
+          verifiedRank: 3
+        }
+      ];
+
+      var savedIds = {};
+      var alertIds = {};
+      var currentView = 'list';
+
+      function statusBadgeClasses(status) {
+        if (status === 'verified') {
+          return { wrap: 'bg-verified-container text-on-verified-container border-verified/20', icon: 'verified' };
+        }
+        if (status === 'under-verification') {
+          return { wrap: 'bg-under-verification-container text-on-under-verification-container border-under-verification/20', icon: 'pending' };
+        }
+        if (status === 'source-identified') {
+          return { wrap: 'bg-light-primary-container text-light-on-primary-container border-light-primary/20', icon: 'description' };
+        }
+        return { wrap: 'bg-unverified-container text-on-unverified-container border-unverified/20', icon: 'help_outline' };
+      }
+
+      function formatMaxPrice(val) {
+        var num = Number(val);
+        if (num >= 10000000) {
+          return 'INR ' + (num / 10000000).toFixed(num % 10000000 === 0 ? 0 : 2) + ' Cr';
+        }
+        return 'INR ' + (num / 100000).toFixed(0) + ' L';
+      }
+
+      function getFiltered() {
+        var loc = document.getElementById('top-location').value.trim().toLowerCase();
+        var topType = document.getElementById('top-asset-type').value;
+        var topPrice = document.getElementById('top-price-range').value;
+        var stateVal = document.getElementById('filter-state').value;
+        var maxPrice = Number(document.getElementById('filter-max-price').value);
+        var emdVal = document.getElementById('filter-emd').value;
+        var dateVal = document.getElementById('filter-date').value;
+        var bankVal = document.getElementById('filter-bank').value;
+        var endingSoon = document.getElementById('filter-ending-soon').checked;
+
+        var checkedTypes = Array.prototype.slice.call(document.querySelectorAll('input[name="asset-type"]:checked')).map(function (c) { return c.value; });
+        var checkedStatuses = Array.prototype.slice.call(document.querySelectorAll('input[name="verification-status"]:checked')).map(function (c) { return c.value; });
+
+        var list = AUCTIONS.filter(function (item) {
+          if (loc && (item.city.toLowerCase().indexOf(loc) === -1 && item.state.toLowerCase().indexOf(loc) === -1 && item.title.toLowerCase().indexOf(loc) === -1)) return false;
+          if (topType && item.assetType !== topType) return false;
+          if (topPrice) {
+            var pBounds = topPrice.split('-').map(Number);
+            if (item.reservePrice < pBounds[0] || item.reservePrice > pBounds[1]) return false;
+          }
+          if (stateVal && item.state !== stateVal) return false;
+          if (checkedTypes.length && checkedTypes.indexOf(item.assetType) === -1) return false;
+          if (item.reservePrice > maxPrice) return false;
+          if (emdVal) {
+            var eBounds = emdVal.split('-').map(Number);
+            if (item.emd < eBounds[0] || item.emd > eBounds[1]) return false;
+          }
+          if (dateVal && item.daysLeft > Number(dateVal)) return false;
+          if (bankVal && item.bank !== bankVal) return false;
+          if (checkedStatuses.length && checkedStatuses.indexOf(item.status) === -1) return false;
+          if (endingSoon && item.daysLeft > 14) return false;
+          return true;
+        });
+
+        var sortVal = document.getElementById('sort-select').value;
+        list.sort(function (a, b) {
+          if (sortVal === 'price-asc') return a.reservePrice - b.reservePrice;
+          if (sortVal === 'verified-desc') return b.verifiedRank - a.verifiedRank;
+          return a.daysLeft - b.daysLeft;
+        });
+
+        return list;
+      }
+
+      function render() {
+        var items = getFiltered();
+        var countEl = document.getElementById('results-count');
+        countEl.textContent = 'Showing ' + items.length + (items.length === 1 ? ' auction' : ' auctions');
+
+        var listView = document.getElementById('list-view');
+        var mapView = document.getElementById('map-view');
+        var emptyState = document.getElementById('empty-state');
+        var pagination = document.getElementById('pagination-bar');
+
+        if (items.length === 0) {
+          listView.hidden = true;
+          mapView.hidden = true;
+          pagination.hidden = true;
+          emptyState.hidden = false;
+          return;
+        }
+
+        emptyState.hidden = true;
+        pagination.hidden = false;
+        listView.hidden = currentView !== 'list';
+        mapView.hidden = currentView !== 'map';
+
+        listView.innerHTML = items.map(function (item) {
+          var badge = statusBadgeClasses(item.status);
+          var isSaved = !!savedIds[item.id];
+          var hasAlert = !!alertIds[item.id];
+          return (
+            '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-[0_2px_8px_rgba(6,43,89,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">' +
+              '<header class="flex flex-col gap-gutter-sm">' +
+                '<div class="flex flex-wrap items-center justify-between gap-gutter-sm">' +
+                  '<span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border ' + badge.wrap + '">' +
+                    '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">' + badge.icon + '</span>' +
+                    '<span data-design-text-token="label-md" class="font-label text-label-md">' + item.statusLabel + '</span>' +
+                  '</span>' +
+                  '<span class="font-label text-label-sm text-light-on-surface-variant">Sample data</span>' +
+                '</div>' +
+                '<div class="flex items-start gap-gutter-sm">' +
+                  '<span class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-light-primary-container text-light-on-primary-container shrink-0">' +
+                    '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + item.icon + '</span>' +
+                  '</span>' +
+                  '<div class="flex flex-col">' +
+                    '<h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">' + '<a href="auction-detail.html" class="hover:underline">' + item.title + '</a></h2>' +
+                    '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + item.city + ', ' + item.state + ' • ' + item.bank + '</p>' +
+                  '</div>' +
+                '</div>' +
+              '</header>' +
+              '<div class="bg-light-surface-container-low rounded-sm p-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant/60">' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-label text-label-sm text-light-on-surface-variant">Reserve price</span>' +
+                  '<span class="font-title text-title-md text-light-on-surface tabular-nums">' + item.reserveLabel + '</span>' +
+                '</div>' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-label text-label-sm text-light-on-surface-variant">EMD</span>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + item.emdLabel + '</span>' +
+                '</div>' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-label text-label-sm text-light-on-surface-variant">Auction date</span>' +
+                  '<div class="flex items-center gap-gutter-xs">' +
+                    '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + item.auctionDateLabel + '</span>' +
+                    '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">' + item.daysLeft + 'd left</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="border-t border-light-outline-variant/60 my-gutter-xs"></div>' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                  '<a href="#notice-' + item.id + '" class="font-label text-label-sm text-light-primary hover:underline">Source: bank notice</a>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Last updated: ' + item.lastUpdated + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<footer class="flex items-center gap-gutter-sm pt-gutter-xs">' +
+                '<button type="button" data-save-id="' + item.id + '" class="inline-flex items-center justify-center gap-gutter-xs min-h-touch-target flex-1 px-gutter-md py-gutter-sm rounded-sm border ' + (isSaved ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface-container-lowest text-light-primary border-light-outline-variant hover:bg-light-primary-container') + ' cursor-pointer transition-colors duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' + (isSaved ? 'bookmark' : 'bookmark_border') + '</span>' +
+                  '<span class="font-label text-label-md">' + (isSaved ? 'Saved' : 'Save') + '</span>' +
+                '</button>' +
+                '<button type="button" data-alert-id="' + item.id + '" class="inline-flex items-center justify-center gap-gutter-xs min-h-touch-target flex-1 px-gutter-md py-gutter-sm rounded-sm border ' + (hasAlert ? 'bg-accent-orange text-on-accent-orange border-accent-orange' : 'bg-light-surface-container-lowest text-light-primary border-light-primary hover:bg-light-primary-container') + ' cursor-pointer transition-colors duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' + (hasAlert ? 'notifications_active' : 'notifications_none') + '</span>' +
+                  '<span class="font-label text-label-md">' + (hasAlert ? 'Alert set' : 'Set alert') + '</span>' +
+                '</button>' +
+              '</footer>' +
+            '</article>'
+          );
+        }).join('');
+
+        var mapPins = document.getElementById('map-pins');
+        mapPins.innerHTML = items.map(function (item) {
+          return (
+            '<button type="button" class="inline-flex items-center gap-gutter-xs min-h-touch-target px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary shadow-[0_2px_8px_rgba(6,43,89,0.2)] hover:bg-accent-orange hover:text-on-accent-orange cursor-pointer transition-colors duration-state-change ease-state-change">' +
+              '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>' +
+              '<span class="font-label text-label-md tabular-nums">' + item.city + ' • ' + item.shortPrice + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var mapSideList = document.getElementById('map-side-list');
+        mapSideList.innerHTML = items.map(function (item) {
+          return (
+            '<article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-title text-title-md text-light-on-surface">' + item.title + '</span>' +
+                '<span class="font-label text-label-md text-light-primary tabular-nums">' + item.shortPrice + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant">' + item.city + ', ' + item.state + ' • ' + item.bank + '</p>' +
+              '<div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">' +
+                '<span>Auction: ' + item.auctionDateLabel + '</span>' +
+                '<span>' + item.statusLabel + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-save-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-save-id');
+            savedIds[id] = !savedIds[id];
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-alert-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-alert-id');
+            alertIds[id] = !alertIds[id];
+            render();
+          });
+        });
+      }
+
+      function clearFilters() {
+        document.getElementById('top-location').value = '';
+        document.getElementById('top-asset-type').value = '';
+        document.getElementById('top-price-range').value = '';
+        document.getElementById('filter-state').value = '';
+        document.getElementById('filter-max-price').value = '100000000';
+        document.getElementById('filter-max-price-label').textContent = 'INR 10 Cr';
+        document.getElementById('filter-emd').value = '';
+        document.getElementById('filter-date').value = '';
+        document.getElementById('filter-bank').value = '';
+        document.getElementById('filter-ending-soon').checked = false;
+        document.querySelectorAll('input[name="asset-type"], input[name="verification-status"]').forEach(function (cb) {
+          cb.checked = false;
+        });
+        render();
+      }
+
+      document.getElementById('top-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        render();
+      });
+
+      document.getElementById('filter-max-price').addEventListener('input', function (e) {
+        document.getElementById('filter-max-price-label').textContent = formatMaxPrice(e.target.value);
+        render();
+      });
+
+      [
+        'filter-state', 'filter-emd', 'filter-date', 'filter-bank', 'filter-ending-soon', 'sort-select'
+      ].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', render);
+      });
+
+      document.querySelectorAll('input[name="asset-type"], input[name="verification-status"]').forEach(function (cb) {
+        cb.addEventListener('change', render);
+      });
+
+      document.getElementById('sidebar-clear-btn').addEventListener('click', clearFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearFilters);
+
+      document.getElementById('view-list-btn').addEventListener('click', function () {
+        currentView = 'list';
+        document.getElementById('view-list-btn').setAttribute('aria-pressed', 'true');
+        document.getElementById('view-list-btn').classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+        document.getElementById('view-map-btn').setAttribute('aria-pressed', 'false');
+        document.getElementById('view-map-btn').classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+        render();
+      });
+
+      document.getElementById('view-map-btn').addEventListener('click', function () {
+        currentView = 'map';
+        document.getElementById('view-map-btn').setAttribute('aria-pressed', 'true');
+        document.getElementById('view-map-btn').classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+        document.getElementById('view-list-btn').setAttribute('aria-pressed', 'false');
+        document.getElementById('view-list-btn').classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+        render();
+      });
+
+      var switcher = document.querySelector('[data-lang-switcher]');
+      if (switcher) {
+        var buttons = switcher.querySelectorAll('button[data-lang]');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            buttons.forEach(function (other) {
+              other.setAttribute('aria-pressed', 'false');
+              other.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+              other.classList.add('text-light-on-surface-variant');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+            btn.classList.remove('text-light-on-surface-variant');
+          });
+        });
+      }
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

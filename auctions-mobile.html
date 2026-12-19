@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Search (Mobile) — SARFAESI ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#062B59',
+        'accent-orange': '#FF9700',
+        'on-accent-orange': '#062B59',
+        'surface-tint': '#F4F7FB',
+        'verified': '#15803D',
+        'on-verified': '#FFFFFF',
+        'verified-container': '#C5FFCA',
+        'on-verified-container': '#003916',
+        'under-verification': '#B45309',
+        'on-under-verification': '#FFFFFF',
+        'under-verification-container': '#FFEDE5',
+        'on-under-verification-container': '#532200',
+        'unverified': '#4B5563',
+        'on-unverified': '#FFFFFF',
+        'unverified-container': '#EEF1F5',
+        'on-unverified-container': '#27313E',
+        'disputed': '#B91C1C',
+        'on-disputed': '#FFFFFF',
+        'disputed-container': '#FFEDEA',
+        'on-disputed-container': '#690005',
+        'light-primary': '#062B59',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#001B3E',
+        'light-secondary': '#294776',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7FB',
+        'light-surface-container': '#EEF1F5',
+        'light-surface-container-high': '#E0E3E7',
+        'light-on-surface': '#062B59',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#5B5E67',
+        'light-outline-variant': '#C4C6D0',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm shadow-[0_4px_12px_rgba(6,43,89,0.06)]">
+    <a href="index.html" class="inline-flex items-center min-h-touch-target">
+      <img src="assets/logo.png" alt="SARFAESI ONE" class="h-10 w-auto object-contain">
+    </a>
+
+    <div class="flex items-center gap-gutter-xs">
+      <button type="button" id="mobile-lang-btn" class="inline-flex items-center gap-gutter-xs min-h-touch-target px-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface cursor-pointer" aria-label="Switch language">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search & Filter Bar -->
+  <section class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <div class="relative flex-1">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <label for="mobile-search-input" class="sr-only">Search city, bank, or asset</label>
+        <input id="mobile-search-input" type="search" placeholder="City, asset type, or bank..." class="w-full min-h-touch-target pl-10 pr-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+      <button type="button" id="open-filters-btn" class="inline-flex items-center justify-center gap-gutter-xs min-h-touch-target px-gutter-md rounded-sm border border-light-primary bg-light-surface-container-lowest text-light-primary hover:bg-light-primary-container cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Filters</span>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <span id="mobile-results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+        4 sample listings
+      </span>
+      <select id="mobile-sort" aria-label="Sort auctions" class="min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm text-light-on-surface font-label text-label-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <option value="date">Sort: Auction date</option>
+        <option value="price-asc">Reserve price: Low to high</option>
+        <option value="verified">Recently verified</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Main Single-Column Feed -->
+  <main class="flex-1 px-gutter-md py-gutter-md pb-36 flex flex-col gap-gutter-md">
+
+    <!-- Sample Card 1: Verified -->
+    <article data-mobile-card data-asset="Commercial" data-status="Verified" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-verified-container text-on-verified-container">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sample data</span>
+      </div>
+
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+        </div>
+        <div class="flex flex-col">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            <a href="auction-detail.html" class="hover:underline">Commercial Office Unit, Andheri East</a>
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mumbai, Maharashtra • Sample Bank B</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low rounded-sm p-gutter-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reserve price</span>
+          <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">₹2.45 Cr</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">EMD (10%)</span>
+          <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">₹24.50 L</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs text-light-on-surface-variant">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Auction: 28 Dec 2026 (9 days left)</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Source: Bank notice</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Last updated: 18 Dec 2026</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="inline-flex items-center justify-center min-h-touch-target px-gutter-sm rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer" aria-label="Save property">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+          </button>
+          <a href="auction-detail.html" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md rounded-sm bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sample Card 2: Under verification -->
+    <article data-mobile-card data-asset="Industrial" data-status="Under verification" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-under-verification-container text-on-under-verification-container">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">pending</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Under verification</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sample data</span>
+      </div>
+
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">factory</span>
+        </div>
+        <div class="flex flex-col">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            <a href="auction-detail.html" class="hover:underline">Industrial Gala &amp; Shed, Chakan MIDC</a>
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pune, Maharashtra • Sample Bank A</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low rounded-sm p-gutter-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reserve price</span>
+          <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">₹1.80 Cr</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">EMD (10%)</span>
+          <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">₹18.00 L</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs text-light-on-surface-variant">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Auction: 04 Jan 2027 (16 days left)</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Source: Bank notice</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Last updated: 19 Dec 2026</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="inline-flex items-center justify-center min-h-touch-target px-gutter-sm rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer" aria-label="Save property">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+          </button>
+          <a href="auction-detail.html" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md rounded-sm bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sample Card 3: Verified Residential -->
+    <article data-mobile-card data-asset="Residential" data-status="Verified" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-md shadow-[0_2px_8px_rgba(6,43,89,0.06)] flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-verified-container text-on-verified-container">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sample data</span>
+      </div>
+
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        </div>
+        <div class="flex flex-col">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            <a href="auction-detail.html" class="hover:underline">3 BHK Residential Flat, Whitefield</a>
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bengaluru, Karnataka • Sample Bank C</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low rounded-sm p-gutter-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reserve price</span>
+          <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">₹92.00 L</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">EMD (10%)</span>
+          <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">₹9.20 L</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs text-light-on-surface-variant">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Auction: 08 Jan 2027 (20 days left)</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Source: Bank notice</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Last updated: 16 Dec 2026</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="inline-flex items-center justify-center min-h-touch-target px-gutter-sm rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer" aria-label="Save property">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+          </button>
+          <a href="auction-detail.html" class="inline-flex items-center justify-center min-h-touch-target px-gutter-md rounded-sm bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">View details</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Discovery Disclaimer -->
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-gutter-sm">
+      Auction discovery only. Bids are placed on the bank&#39;s or authorised auction portal.
+    </p>
+
+  </main>
+
+  <!-- Sticky Primary Action Button (Above Bottom Nav) -->
+  <div class="fixed bottom-16 left-0 right-0 z-30 px-gutter-md pb-gutter-sm pointer-events-none">
+    <button type="button" id="sticky-alert-btn" class="pointer-events-auto w-full inline-flex items-center justify-center gap-gutter-xs min-h-touch-target py-gutter-sm px-gutter-lg rounded-sm bg-accent-orange text-on-accent-orange shadow-[0_8px_24px_rgba(6,43,89,0.18)] hover:opacity-90 cursor-pointer">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Set search alert</span>
+    </button>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 left-0 right-0 z-40 h-16 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-5">
+    <a href="auctions-mobile.html" aria-current="page" class="flex flex-col items-center justify-center min-h-touch-target text-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">search</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Search</span>
+    </a>
+    <a href="#saved" class="flex flex-col items-center justify-center min-h-touch-target text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Saved</span>
+    </a>
+    <a href="#alerts" class="flex flex-col items-center justify-center min-h-touch-target text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+    </a>
+    <a href="learn.html" class="flex flex-col items-center justify-center min-h-touch-target text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Learn</span>
+    </a>
+    <a href="sign-in.html" class="flex flex-col items-center justify-center min-h-touch-target text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Account</span>
+    </a>
+  </nav>
+
+  <!-- Collapsible Filters Bottom Sheet -->
+  <div id="filters-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-end">
+    <section id="filters-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-heading" class="w-full bg-light-surface-container-lowest rounded-t-md border-t border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md max-h-[751px] overflow-y-auto" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+        <h2 id="sheet-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Filter auctions</h2>
+        <button type="button" id="close-filters-btn" class="inline-flex items-center justify-center min-h-touch-target min-w-[48px] text-light-on-surface-variant hover:text-light-on-surface cursor-pointer" aria-label="Close filters">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sheet-asset-type" class="font-label text-label-md text-light-on-surface">Asset type</label>
+          <select id="sheet-asset-type" class="w-full min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface">
+            <option value>All asset types</option>
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Industrial">Industrial</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sheet-status" class="font-label text-label-md text-light-on-surface">Verification status</label>
+          <select id="sheet-status" class="w-full min-h-touch-target rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface">
+            <option value>All statuses</option>
+            <option value="Verified">Verified</option>
+            <option value="Under verification">Under verification</option>
+          </select>
+        </div>
+
+        <label class="flex items-center justify-between min-h-touch-target cursor-pointer">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Auction ending soon (within 14 days)</span>
+          <input type="checkbox" id="sheet-ending-soon" class="w-5 h-5 rounded-xs border-light-outline-variant text-light-primary focus:ring-light-primary">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <button type="button" id="sheet-clear-btn" class="min-h-touch-target rounded-sm border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-label-lg cursor-pointer">
+          Clear
+        </button>
+        <button type="button" id="sheet-apply-btn" class="min-h-touch-target rounded-sm bg-accent-orange text-on-accent-orange font-label text-label-lg cursor-pointer">
+          Apply filters
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var backdrop = document.getElementById('filters-backdrop');
+      var openBtn = document.getElementById('open-filters-btn');
+      var closeBtn = document.getElementById('close-filters-btn');
+      var applyBtn = document.getElementById('sheet-apply-btn');
+      var clearBtn = document.getElementById('sheet-clear-btn');
+      var assetSelect = document.getElementById('sheet-asset-type');
+      var statusSelect = document.getElementById('sheet-status');
+      var cards = document.querySelectorAll('[data-mobile-card]');
+      var countEl = document.getElementById('mobile-results-count');
+
+      function openSheet() { backdrop.hidden = false; }
+      function closeSheet() { backdrop.hidden = true; }
+
+      openBtn.addEventListener('click', openSheet);
+      closeBtn.addEventListener('click', closeSheet);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeSheet();
+      });
+
+      function applyFilters() {
+        var asset = assetSelect.value;
+        var status = statusSelect.value;
+        var visible = 0;
+        cards.forEach(function (card) {
+          var matchAsset = !asset || card.getAttribute('data-asset') === asset;
+          var matchStatus = !status || card.getAttribute('data-status') === status;
+          if (matchAsset && matchStatus) {
+            card.hidden = false;
+            visible += 1;
+          } else {
+            card.hidden = true;
+          }
+        });
+        countEl.textContent = visible + ' sample ' + (visible === 1 ? 'listing' : 'listings');
+        closeSheet();
+      }
+
+      applyBtn.addEventListener('click', applyFilters);
+      clearBtn.addEventListener('click', function () {
+        assetSelect.value = '';
+        statusSelect.value = '';
+        applyFilters();
+      });
+
+      document.getElementById('sticky-alert-btn').addEventListener('click', function () {
+        this.querySelector('span:last-child').textContent = 'Search alert saved';
+      });
+    })();
+  </script>
+
+
+</body></html>
